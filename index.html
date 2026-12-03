@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Cup - Pengelola Turnamen Game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Arena Cup</div>
+  <nav>
+    <button data-t="dash" onclick="go('dash')">Leaderboard</button>
+    <button data-t="teams" onclick="go('teams')">Daftar tim</button>
+    <button data-t="schedule" onclick="go('schedule')">Jadwal</button>
+    <button data-t="bracket" onclick="go('bracket')">Bracket</button>
+    <button data-t="results" onclick="go('results')">Hasil</button>
+  </nav>
+  <div class="row" style="margin:0"><button class="btn sec" id="tb" onclick="theme()">Mode gelap</button><button class="btn sec" id="ab" onclick="login()">Masuk admin</button></div>
+</header>
+
+<main>
+  <section id="dash">
+    <div class="card hero">
+      <span class="chip" id="hg"></span>
+      <h1 id="hn"></h1>
+      <p class="hs">Mulai dalam</p>
+      <div id="cd"></div>
+    </div>
+    <div class="card row adm" style="margin-bottom:20px">
+      <input id="cn" placeholder="Nama turnamen"><input id="cg" placeholder="Game"><input id="cs" type="datetime-local"><button class="btn" onclick="saveCfg()">Simpan info</button>
+    </div>
+    <div class="grid" id="stats"></div>
+    <h2>Podium</h2>
+    <div class="grid podium" id="podium"></div>
+    <h2>Peringkat global</h2>
+    <div class="card wrap">
+      <table>
+        <thead><tr><th>#</th><th>Tim</th><th>Main</th><th>Menang</th><th>Kalah</th><th>Selisih</th><th>Poin</th></tr></thead>
+        <tbody id="lb"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="teams">
+    <h2>Daftar tim</h2>
+    <div class="row adm">
+      <input id="tn" placeholder="Nama tim baru" maxlength="30" onkeydown="event.key==='Enter'&&addTeam()">
+      <input id="tp" placeholder="Pemain (pisahkan dengan koma)" maxlength="120">
+      <label class="btn sec" id="tfl">Pilih foto tim<input id="tf" type="file" accept="image/*" hidden onchange="$('#tfl').firstChild.nodeValue=this.files[0]?'Foto dipilih':'Pilih foto tim'"></label>
+      <button class="btn" onclick="addTeam()">Tambah tim</button>
+    </div>
+    <div class="card wrap">
+      <table>
+        <thead><tr><th>#</th><th>Nama tim</th><th>Pemain</th><th class="adm"></th></tr></thead>
+        <tbody id="tl"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>Jadwal pertandingan</h2>
+    <p class="mut" style="margin-bottom:14px">Satu pertandingan per jam, dimulai dari waktu mulai turnamen.</p>
+    <div class="card wrap">
+      <table>
+        <thead><tr><th>Waktu</th><th>Babak</th><th>Pertandingan</th><th>Status</th></tr></thead>
+        <tbody id="sc"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bracket">
+    <div class="row">
+      <h2 style="flex:1;margin:0">Bracket pertandingan</h2>
+      <button class="btn sec adm" onclick="gen()">Buat ulang bracket</button>
+    </div>
+    <p class="mut" style="margin-bottom:14px">Isi skor di tiap pertandingan. Pemenang otomatis maju ke babak berikutnya.</p>
+    <div class="bracket" id="bk"></div>
+  </section>
+
+  <section id="results">
+    <h2>Hasil pertandingan</h2>
+    <div class="card wrap">
+      <table>
+        <thead><tr><th>Babak</th><th>Tim A</th><th>Skor</th><th>Tim B</th></tr></thead>
+        <tbody id="rs"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
